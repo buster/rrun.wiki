@@ -11,6 +11,21 @@ suggestions = [q] + JSON.parse(Net::HTTP.get(URI.parse(\"http://suggestqueries.g
 puts suggestions.map {|s| s_quoted = URI.escape(s); \"Google for #{s}\thttps://www.google.com/search?q=#{s_quoted}\"}.join(\"\\n\")'
 """
 ```
+# Chrome Bookmark completion (Ruby)
+Requires the [jsonpath](https://rubygems.org/gems/jsonpath/) gem to be available in your ruby installation (`gem install jsonpath`).
+```
+[[completion]]
+type="url"
+trigger="url (.*)"
+command="""
+ruby -r json -r jsonpath -e'
+bookmarks_hash = JSON.parse(File.read(File.expand_path(\"~/.config/google-chrome/Default/Bookmarks\", Dir.home)))
+children = JsonPath.new(\"$..children\").on(bookmarks_hash).flatten
+selector = \"{}\"
+urls = children.select {|c| c.include?(\"name\") && c.include?(\"url\")}.map {|c| [c[\"name\"], c[\"url\"]]}
+puts urls.map {|c| c.join(\"\\t\")}.grep(/#{selector}/i).join(\"\\n\")'
+"""
+```
 # Immediate numeric calculation (Using bc)
 ```
 [[completion]]
