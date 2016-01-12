@@ -1,4 +1,5 @@
-# Google with Search-Completion (Ruby)
+# Completions
+## Google with Search-Completion (Ruby)
 ```
 [[completion]]
 type="url"
@@ -11,7 +12,7 @@ suggestions = [q] + JSON.parse(Net::HTTP.get(URI.parse(\"http://suggestqueries.g
 puts suggestions.map {|s| s_quoted = URI.escape(s); \"Google for #{s}\thttps://www.google.com/search?q=#{s_quoted}\"}.join(\"\\n\")'
 """
 ```
-# Chrome Bookmark completion (Ruby)
+## Chrome Bookmark completion (Ruby)
 Requires the [jsonpath](https://rubygems.org/gems/jsonpath/) gem to be available in your ruby installation (`gem install jsonpath`).
 ```
 [[completion]]
@@ -26,10 +27,18 @@ urls = children.select {|c| c.include?(\"name\") && c.include?(\"url\")}.map {|c
 puts urls.map {|c| c.join(\"\\t\")}.grep(/#{selector}/i).join(\"\\n\")'
 """
 ```
-# Immediate numeric calculation (Using bc)
+## Immediate numeric calculation (Using bc)
 ```
 [[completion]]
 type="numeric_expression"
 trigger="([0-9]+.*)"
 command="echo 'scale=6;{}' | bc"
+```
+# Commands
+## Copy to clipboard (Linux)
+Install `xsel` first.
+```
+[[runner]]
+type="numeric_expression"
+command="printf '{}' | xsel --clipboard --input"
 ```
