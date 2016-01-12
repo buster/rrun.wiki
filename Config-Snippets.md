@@ -11,3 +11,10 @@ suggestions = [q] + JSON.parse(Net::HTTP.get(URI.parse(\"http://suggestqueries.g
 puts suggestions.map {|s| s_quoted = URI.escape(s); \"Google for #{s}\thttps://www.google.com/search?q=#{s_quoted}\"}.join(\"\\n\")'
 """
 ```
+# Immediate numeric calculation (Using bc)
+```
+[[completion]]
+type="numeric_expression"
+trigger="([0-9]+.*)"
+command="echo 'scale=6;{}' | bc"
+```
