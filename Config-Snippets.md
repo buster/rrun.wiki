@@ -1,4 +1,15 @@
 # Completions
+
+## Cached results (Bash)
+You can use the code from a completion and store the STDOUT output to a `.cache` file somewhere (preferrably in your `~/.config/rrun` directory).
+Then use a snippet like the following to use the cached results:
+```
+[[completion]]
+type="url"
+command="cat ~/.config/rrun/url.cache | grep -i {}"
+trigger="u (.*)"
+```
+
 ## Google with Search-Completion (Ruby)
 ```
 [[completion]]
