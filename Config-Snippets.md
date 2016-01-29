@@ -59,7 +59,7 @@ type="numeric_expression"
 trigger="([0-9]+.*)"
 command="echo 'scale=6;{}' | bc"
 ```
-# Commands
+# Runners
 ## Copy to clipboard (Linux)
 Install `xsel` first.
 ```
