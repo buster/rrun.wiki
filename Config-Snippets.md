@@ -19,7 +19,7 @@ Then use a snippet like the following to use the cached results:
 ```
 [[completion]]
 type="url"
-command="cat ~/.config/rrun/url.cache | grep -i {}"
+command="cat ~/.config/rrun/url*.cache | grep -i {}"
 trigger="u (.*)"
 ```
 
