@@ -1,6 +1,19 @@
 # Completions
-
-## Cached results (Bash)
+## Caching completions (Bash)
+For completions that take too long to be calculated on the fly, the following snippet can generate `.cache` files (simple text files that contain output in the exact same way as completions generate it).
+```
+[[completion]]
+type="command"
+trigger="cache (.*?) (.*)"
+command="""echo 'rrun completions {1} "{2}" > ~/.config/rrun/{1}_{2}.cache\tCache completions for {1} {2}'"""
+```
+If `rrun` itself is not in the PATH specify the absolute path to it like this
+`echo '/path/to/rrun completions ...` 
+Once you have added the above completion, type something like the following in rrun to perform the caching
+```
+cache the_completion_type the_query_to_cache
+```
+## Using cached completions (Bash)
 You can use the code from a completion and store the STDOUT output to a `.cache` file somewhere (preferrably in your `~/.config/rrun` directory).
 Then use a snippet like the following to use the cached results:
 ```
